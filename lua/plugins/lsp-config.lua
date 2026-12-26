@@ -54,7 +54,7 @@ return {
     dependencies = { "williamboman/mason.nvim", "hrsh7th/cmp-nvim-lsp" },
     config = function()
       require("mason-lspconfig").setup({
-        ensure_installed = { "lua_ls", "pyright", "ruff" },
+        ensure_installed = { "lua_ls", "basedpyright", "ruff" },
       })
 
       local capabilities = require("cmp_nvim_lsp").default_capabilities()
@@ -71,14 +71,14 @@ return {
         settings = require("lspsettings.lua_ls"),
       })
 
-      vim.lsp.config("pyright", {
-        cmd = { "pyright-langserver", "--stdio" },
+      vim.lsp.config("basedpyright", {
+        cmd = { "basedpyright-langserver", "--stdio" },
         filetypes = { "python" },
         root_markers = { "pyproject.toml", "setup.py", "requirements.txt", ".git" },
         capabilities = capabilities,
         settings = {
           python = {
-            analysis = require("lspsettings.pyright"),
+            analysis = require("lspsettings.basedpyright"),
           },
         },
       })
